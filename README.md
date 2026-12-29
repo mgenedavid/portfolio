@@ -1,64 +1,50 @@
-# Gene David Mendoza — Pre-Med Portfolio (Outline & Starter)
+# Gene David Mendoza — Pre-Medical Portfolio
 
-A clean, lightweight portfolio outline and static site template for an aspiring physician interested in **neurology**, **neurosurgery**, and **thoracic surgery**.
+Portfolio repository for **Gene David Mendoza**, a Biomedical Science student at Brigham Young University–Idaho preparing for a career in medicine (interested in **neurology**, **neurosurgery**, and **thoracic surgery**).
 
-> **Status:** Draft template (private while certifications and updated clinical/LinkedIn details are in progress).  
-> No build step required—plain HTML, CSS, and JavaScript, ready for GitHub Pages whenever you decide to make it public.
-
----
-
-## Quick Start: Updating Your Portfolio
-
-All personal details live in one file: **[`data/profile.js`](data/profile.js)**.
-
-When your certifications and updated LinkedIn are ready:
-1. Open `data/profile.js` and replace each `[ADD: ...]` placeholder with your real details.
-2. Add your headshot (e.g., `assets/headshot.jpg`) and set `headshot` in `data/profile.js`.
-3. Add your resume/CV PDF (e.g., `assets/cv.pdf`) and set `cvUrl` in `data/profile.js`.
-4. Leave any section array empty (or omit sensitive items) if you aren't ready to publish it yet.
-5. Preview locally:
-   ```bash
-   python3 -m http.server 8000
-   ```
-   Open `http://localhost:8000`.
-
-### Going Live Later (GitHub Pages)
-1. Review `data/profile.js` to confirm no private phone numbers, addresses, or license IDs are included.
-2. Switch repository visibility from **Private** to **Public** (Settings → General → Danger Zone).
-3. Enable GitHub Pages (Settings → Pages → Deploy from branch `main`, folder `/ (root)`).
+> **Status:** Private draft populated with verified LinkedIn and planning-table details. Ready to review, refine, and publish via GitHub Pages once remaining details and upcoming 2027 credentials are complete.
 
 ---
 
-## 8-Section Portfolio Outline
+## Sections Included
 
-1. **Hero** — Name, pre-med/educator identity, concise specialty-curiosity headline, headshot slot, and primary links (Credentials, Projects, LinkedIn, CV).
-2. **At-a-Glance Snapshot** — 4 quick cards: Education, Interests, Clinical Hours, Certifications.
-3. **About & Coursework** — Brief narrative connecting anatomy, biochemistry, teaching, and service, alongside key science courses (`BIO 460`, `CHEM 481`, `CHEM 352`, `CHEM 106`, `BIO 181`).
-4. **Certifications & Training** — Structured cards for upcoming credentials (title, issuer, issue/expiration date, status).
-5. **Clinical Exposure, Shadowing & Research** — Chronological, HIPAA-safe summaries of direct patient care, shadowing (neurology/neurosurgery/thoracic), and lab/poster work.
-6. **Featured Projects** — Pre-filled with verified GitHub projects:
-   - [Margin Notes](https://github.com/mgenedavid/byui-science-study-hub) — Open-access BYU-Idaho BIO/CHEM study hub
-   - [BYUI Pre-Med Course Guide](https://github.com/mgenedavid/BYUI-premed-guide) — 53-course guide and semester planner
-7. **Teaching, Tutoring & Community Service** — 1-on-1 science tutoring, TA/mentoring roles, and non-clinical volunteering.
-8. **Connect** — Public email, LinkedIn, GitHub, and availability for shadowing, research collaborations, or mentorship.
+1. **Hero** — Identity, headline, specialty interests, headshot slot, and quick links (LinkedIn, CV PDF).
+2. **At-a-Glance Snapshot** — Education, clinical focus, languages (Spanish, English, Portuguese), and certification summary.
+3. **About, Education, Languages & Skills** — B.S. Biomedical Sciences (Chemistry minor) at BYU-Idaho, Associate’s Degree at BYU–Pathway Worldwide, trilingual proficiency, and core competencies.
+4. **Certifications & Training** — Active (**BLS**, **QPR Gatekeeper**, **HAZMAT**, **ICS-100**) and pending (**EMT Certification**, target 2027).
+5. **Experience** — Research Assistant (Parkinson’s disease & neural regeneration), Physician Shadowing `[ADD details]`, Student Mentor (40 incoming students), STEM Student Tutor, Executive Assistant, Development Team Lead, and Administrative Assistant.
+6. **Projects & Creative Work** — **BYUI Pre-Med Course Guide** (with Bro. Felts), **Margin Notes** (STEM study hub), and **Book Writing / Manuscript**.
+7. **Service & Volunteering** — Depot Manager (Rexburg Free Clinic / food bank) and Full-Time Missionary service (Lima, Peru).
+8. **Upcoming Milestones — 2027** — Separate roadmap section keeping planned goals clearly distinguished from current credentials (neuroimaging course, biochemistry research, EMT exam/clinical experience, MCAT prep, website launches, depression/anxiety support volunteering, manuscript completion).
 
 ---
 
-## Launch Checklist
+## Quick Edits
 
-- [ ] Export updated LinkedIn PDF / resume text
-- [ ] Confirm degree, major, minor, and expected graduation date
-- [ ] Add clean neutral-background headshot (`assets/headshot.jpg`)
-- [ ] Add newly earned certifications (name, issuer, dates — keep private ID numbers off the web)
-- [ ] Add clinical roles and approximate hours
-- [ ] Add physician shadowing (specialty, setting, hours — strictly HIPAA-safe)
-- [ ] Add lab/research experience, posters, or swap for leadership roles
-- [ ] Quantify tutoring and non-clinical volunteering
-- [ ] Export matching 1–2 page CV PDF (`assets/cv.pdf`)
-- [ ] Double-check contact info before making the repo public
+All content lives in **[`data/profile.js`](data/profile.js)** — edit that single file to update the entire site.
+
+### Items to Double-Check Before Making Public
+- [ ] Confirm exact compound name in the Parkinson’s disease research assistant bullet
+- [ ] Add **HAZMAT** and **ICS-100** issuing organizations and dates
+- [ ] Add **physician shadowing** specialty(ies), setting, and hours (HIPAA-safe, no patient identifiers)
+- [ ] Confirm **Development Team Lead** dates (overlapping slightly with mission dates on LinkedIn)
+- [ ] Confirm preferred volunteering label (**Rexburg Free Clinic** vs. food bank)
+- [ ] Add book project title/summary when ready to share publicly
+- [ ] Add high-res headshot (`assets/headshot.jpg`) and CV PDF (`assets/cv.pdf`)
+- [ ] Add preferred public contact email in `data/profile.js`
+- [ ] Update **EMT**, **MCAT**, and **2027** items as completed
 
 ---
 
-## Positioning Note
+## Run Locally & Publish Later
 
-Frame specific specialty interests (*neurology*, *neurosurgery*, *thoracic surgery*) as informed areas of curiosity rather than fixed decisions. Emphasize the common thread: deep 3D anatomical reasoning, physiological precision, calm focus, and service to patients and peers.
+Serve locally over HTTP (required for ES modules):
+```bash
+python3 -m http.server 8000
+```
+Open `http://localhost:8000`.
+
+When ready to publish via **GitHub Pages**:
+1. Review `data/profile.js` to ensure no private IDs or personal contact info you don't want public.
+2. Change visibility from **Private** to **Public** (Settings → General → Danger Zone).
+3. Enable **Settings → Pages → Deploy from branch `main` / `/ (root)`**.

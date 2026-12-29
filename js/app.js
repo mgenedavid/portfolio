@@ -107,12 +107,30 @@ function renderProfile() {
     aboutEl.appendChild(el('p', '', text));
   });
 
-  const courseworkList = document.getElementById('courseworkList');
-  PROFILE.coursework.forEach(course => {
+  // Education
+  const eduList = document.getElementById('educationList');
+  PROFILE.education.forEach(item => {
+    const wrap = el('div', 'edu-item');
+    wrap.appendChild(el('p', 'edu-school', item.school));
+    wrap.appendChild(el('p', 'edu-degree', item.degree));
+    wrap.appendChild(el('p', 'edu-meta', `${item.dates} · ${item.details}`));
+    if (item.note) wrap.appendChild(el('p', 'edu-note', item.note));
+    eduList.appendChild(wrap);
+  });
+
+  // Languages
+  const langList = document.getElementById('languagesList');
+  PROFILE.languages.forEach(lang => {
     const li = el('li');
-    li.appendChild(el('strong', '', `${course.code} `));
-    li.appendChild(document.createTextNode(`— ${course.title}`));
-    courseworkList.appendChild(li);
+    li.appendChild(el('strong', '', `${lang.name}: `));
+    li.appendChild(document.createTextNode(lang.level));
+    langList.appendChild(li);
+  });
+
+  // Skills
+  const skillsBar = document.getElementById('skillsBar');
+  PROFILE.skills.forEach(skill => {
+    skillsBar.appendChild(el('span', 'skill-chip', skill));
   });
 
   // Certifications
@@ -121,11 +139,15 @@ function renderProfile() {
     const card = el('article', cert.placeholder ? 'card card-placeholder' : 'card');
     const top = el('div', 'card-top');
     top.appendChild(el('h3', '', cert.title));
-    top.appendChild(el('span', 'card-meta', cert.date));
+    if (cert.status) {
+      const cls = cert.status === 'Active' ? 'badge-active' : 'badge-pending';
+      top.appendChild(el('span', cls, cert.status));
+    }
     card.appendChild(top);
     card.appendChild(el('p', 'card-desc', cert.details));
     const foot = el('div', 'card-foot');
     foot.appendChild(el('span', 'card-meta', cert.issuer));
+    foot.appendChild(el('span', 'card-meta', cert.date));
     card.appendChild(foot);
     certGrid.appendChild(card);
   });
@@ -135,7 +157,10 @@ function renderProfile() {
   PROFILE.experience.forEach(item => {
     const row = el('article', item.placeholder ? 'exp-row is-placeholder' : 'exp-row');
     const body = el('div');
-    body.appendChild(el('h3', 'exp-role', item.role));
+    const head = el('div', 'exp-head');
+    head.appendChild(el('h3', 'exp-role', item.role));
+    if (item.category) head.appendChild(el('span', 'exp-cat', item.category));
+    body.appendChild(head);
     body.appendChild(el('p', 'exp-org', item.org));
     const ul = el('ul', 'exp-bullets');
     item.bullets.forEach(b => ul.appendChild(el('li', '', b)));
@@ -148,7 +173,7 @@ function renderProfile() {
   // Projects
   const projectsGrid = document.getElementById('projectsGrid');
   PROFILE.projects.forEach(proj => {
-    const card = el('article', 'card');
+    const card = el('article', proj.placeholder ? 'card card-placeholder' : 'card');
     card.appendChild(el('p', 'card-meta', proj.eyebrow));
     card.appendChild(el('h3', '', proj.title));
     card.appendChild(el('p', 'card-desc', proj.description));
@@ -178,6 +203,15 @@ function renderProfile() {
     card.appendChild(el('h3', '', item.title));
     card.appendChild(el('p', 'card-desc', item.description));
     serviceGrid.appendChild(card);
+  });
+
+  // 2027 Roadmap
+  const roadmapGrid = document.getElementById('roadmapGrid');
+  PROFILE.roadmap2027.forEach(item => {
+    const node = el('div', 'roadmap-item');
+    node.appendChild(el('span', 'roadmap-cat', item.category));
+    node.appendChild(el('p', 'roadmap-text', item.item));
+    roadmapGrid.appendChild(node);
   });
 
   // Contact links
