@@ -1,0 +1,61 @@
+/* ==========================================================================
+   Portfolio Design Tokens — Editorial Archival Paper & Muted Pine
+   Matches the restrained aesthetic established in Margin Notes.
+   ========================================================================== */
+
+:root {
+  /* Light mode — archival paper, deep ink, muted pine */
+  --bg:           #f2f3f0;
+  --header-bg:    rgba(242, 243, 240, 0.92);
+  --surface:      #ffffff;
+  --surface-alt:  #e9ece8;
+  --ink:          #171918;
+  --ink-soft:     #424744;
+  --muted:        #5e6561;
+  --line:         #d3d7d3;
+  --line-strong:  #b2b9b2;
+
+  --accent:       #2f5d4e;
+  --accent-hover: #23473b;
+  --accent-ink:   #ffffff;
+  --accent-soft:  #e5eee9;
+  --accent-line:  #b8cec3;
+
+  --status-ok:    #24543d;
+  --status-ok-bg: #e3eee7;
+
+  /* Typography */
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Spacing & Layout */
+  --max-w: 1000px;
+  --nav-h: 62px;
+  --r-sm: 4px;
+  --r-md: 6px;
+  --r-lg: 8px;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --t-fast: 140ms;
+}
+
+[data-theme="dark"] {
+  --bg:           #111312;
+  --header-bg:    rgba(17, 19, 18, 0.92);
+  --surface:      #181b19;
+  --surface-alt:  #212522;
+  --ink:          #edf0ed;
+  --ink-soft:     #c3c9c5;
+  --muted:        #949d97;
+  --line:         #2d322f;
+  --line-strong:  #444c47;
+
+  --accent:       #8bbca8;
+  --accent-hover: #a2ceb9;
+  --accent-ink:   #101513;
+  --accent-soft:  rgba(139, 188, 168, 0.14);
+  --accent-line:  rgba(139, 188, 168, 0.34);
+
+  --status-ok:    #9fd0b4;
+  --status-ok-bg: rgba(159, 208, 180, 0.14);
+}
